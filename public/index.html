@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Subscription Finder</title><style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 20px;background:#0f172a;color:#e2e8f0}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #334155;text-align:left}.card{display:inline-block;background:#1e293b;padding:16px;border-radius:12px;margin:8px}.review{color:#fbbf24}</style>
+<h1>Subscription Finder</h1><p>Find recurring charges. Flag overlap. Cancel with confidence.</p><div id=cards></div><table><thead><tr><th>Name</th><th>Category</th><th>Monthly</th><th>Status</th></tr></thead><tbody id=rows></tbody></table>
+<script>fetch('/api/summary').then(r=>r.json()).then(({summary:s,subscriptions})=>{
+cards.innerHTML=[['Monthly','S$'+(s.monthlyTotalCents/100).toFixed(2)],['Annualised','S$'+(s.annualizedCents/100).toFixed(2)],['To review',s.reviewCount],['Potential saving','S$'+(s.potentialSavingsCents/100).toFixed(2)+'/mo']].map(x=>`<div class=card><b>${x[1]}</b><br>${x[0]}</div>`).join('');
+rows.innerHTML=subscriptions.map(x=>`<tr><td>${x.name}</td><td>${x.category}</td><td>S$${(x.frequency=='yearly'?x.amountCents/1200:x.amountCents/100).toFixed(2)}</td><td class=${x.status}>${x.status}</td></tr>`).join('')})</script>
