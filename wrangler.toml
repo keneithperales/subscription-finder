@@ -1,0 +1,31 @@
+# Subscription Finder — Cloudflare Worker (site + API + daily alert cron)
+# Deploy: npx wrangler deploy   (after `npx wrangler login`)
+# Secrets are NOT in this file. Set them once:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+name = "subscription-finder"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+SUPABASE_URL = "https://rhkccqsjtedskvmyycez.supabase.co"
+# Publishable key is client-safe (RLS protects rows) but still set it as a
+# dashboard var rather than committing it. Never put service_role here.
+# SUPABASE_ANON_KEY = "sb_publishable_..."
+APP_URL = "https://subscription-finder.keneith-perales.workers.dev"
+ALERT_FROM = "Subscription Finder <alerts@example.com>"
+ALERT_TO = ""
+# Safety switch: no email is sent until this is deliberately set to "true"
+# AND the Resend domain is verified. See docs/RESEND-ALERTS.md.
+ALERTS_ENABLED = "false"
+
+[triggers]
+# 01:00 UTC = 09:00 Asia/Singapore, daily renewal scan.
+crons = ["0 1 * * *"]
+
+[observability]
+enabled = true

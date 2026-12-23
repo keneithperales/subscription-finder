@@ -1,0 +1,14 @@
+{
+  "name": "subscription-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs",
+    "serve": "node src/server.mjs",
+    "alerts:dry-run": "node scripts/alerts-dry-run.mjs",
+    "deploy": "wrangler deploy",
+    "dev:worker": "wrangler dev"
+  }
+}
