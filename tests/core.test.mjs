@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import data from "../src/demo-data.json" with {type:"json"};
+import {monthlyTotalCents,reviewSavingsCents,detectDuplicates,renewalAlerts,summarize,monthlyCents} from "../src/core.mjs";
+test("14 demo subscriptions total S$281.34/mo",()=>{assert.equal(data.length,14);assert.equal(monthlyTotalCents(data),28134);});
+test("yearly normalises",()=>assert.equal(monthlyCents({amountCents:18999,frequency:"yearly"}),1583));
+test("review savings positive",()=>assert.ok(reviewSavingsCents(data)>15000));
+test("duplicate categories detected",()=>assert.ok(detectDuplicates(data).some(d=>d.category==="Cloud Storage")));
+test("renewal window",()=>{const l=[{name:"X",amountCents:100,frequency:"monthly",category:"A",status:"keep",nextRenewal:"2027-01-11"}];
+ assert.equal(renewalAlerts(l,new Date("2027-01-05"),7).length,1);});
+test("cancelled excluded",()=>assert.equal(summarize([{name:"X",amountCents:999,frequency:"monthly",category:"A",status:"cancelled"}]).monthlyTotalCents,0));
